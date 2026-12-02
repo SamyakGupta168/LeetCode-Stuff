@@ -39,14 +39,19 @@ public:
             ds.unite(i, j);
         }
 
-        map<int, set<int>> mp;
-        map<int, vector<int>> cc;
+        unordered_map<int, vector<int>> mp;
+        unordered_map<int, vector<int>> cc;
         for(int i=0;i<n;i++) {
             if(!cc.count(ds.par(i))) {
                 cc[ds.par(i)].resize(26, 0);
             }
-            mp[ds.par(i)].insert(i);
+            mp[ds.par(i)].push_back(i);
             cc[ds.par(i)][s[i] - 'a']++;
+        }
+
+        for(auto &p : mp) {
+            auto &v = p.second;
+            sort(v.begin(), v.end());
         }
 
         string ans(n, '*');
