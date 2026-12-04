@@ -41,7 +41,7 @@ public:
             }
             if(!rt.empty() && !task.empty()) {
                 long long timeout = rt.top().first;
-                t = max(t, timeout);
+                t = timeout;
             }
         }
 
