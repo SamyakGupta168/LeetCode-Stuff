@@ -17,14 +17,12 @@ public:
         int m = logs.size();
         for(auto &p : qq) {
             int time = p.first, pos = p.second;
-            // Add new logs
             while(r < m && logs[r][1] <= time) {
                 int id = logs[r][0];
                 if(!ff[id]) cur++;
                 ff[id]++;
                 r++;
             }
-            // Remove old logs
             while(l < m && logs[l][1] < time - x) {
                 int id = logs[l][0];
                 ff[id]--;
