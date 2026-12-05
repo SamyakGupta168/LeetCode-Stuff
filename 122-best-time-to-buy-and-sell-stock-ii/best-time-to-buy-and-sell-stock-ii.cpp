@@ -2,13 +2,15 @@ class Solution {
 public:
     int maxProfit(vector<int>& prices) {
         int n = prices.size();
-        vector<vector<int>> dp(2, vector<int>(n+1, 0));
-        dp[0][0] = 0, dp[1][0] = -1e9;
-        for(int i=1;i<=n;i++) {
-            dp[0][i] = max(prices[i-1] + dp[1][i-1], dp[0][i-1]);
-            dp[1][i] = max(-prices[i-1] + dp[0][i-1], dp[1][i-1]);
+        int prevBuy = -1e9, prevSell = 0;
+        int curBuy = -1e9, curSell = 0;
+        for(int i=0;i<n;i++) {
+            curSell = max(prices[i] + prevBuy, prevSell);
+            curBuy = max(-prices[i] + prevSell, prevBuy);
+            prevBuy = curBuy, prevSell = curSell;
+            curBuy = -1e9, curSell = 0;
         }
 
-        return dp[0][n];
+        return prevSell;
     }
 };
