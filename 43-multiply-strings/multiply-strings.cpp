@@ -21,7 +21,6 @@ public:
 
         if(cc) res += char(cc + '0');
         reverse(res.begin(), res.end());
-        // cout<<s1<<" "<<s2<<" = "<<res<<'\n';
         return res;
     }
 
@@ -44,17 +43,13 @@ public:
         if(num1 == "1") return num2;
         if(num2 == "1") return num1;
         int n = num1.size(), m = num2.size();
-        vector<string> v;
+        string ans = "";
         for(int i=m-1;i>=0;i--) {
             string res = mul(num1, num2[i]);
             int cnt = m-1-i;
             while(cnt--) res += '0';
-            v.push_back(res);
-        }
-
-        string ans = v[0];
-        for(int i=1;i<m;i++) {
-            ans = add(ans, v[i]);
+            if(ans == "") ans = res;
+            else ans = add(ans, res);
         }
 
         return ans;
