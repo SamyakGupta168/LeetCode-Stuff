@@ -1,26 +1,32 @@
 class Solution {
 public:
-    bool canMakeSubsequence(string s, string t) {
-        int n = s.size(), m = t.size();
-        vector<vector<int>> dp(m, vector<int>(2, 0));
-        dp[0][0] = (s[0] == t[0]);
-        dp[0][1] = 1;
-        int ans = max(dp[0][0], dp[0][1]);
-        for(int i=1;i<m;i++) {
-            int idx1 = dp[i-1][0];
-            if(idx1 < n && t[i] == s[idx1]) dp[i][0] = 1 + dp[i-1][0];
-            else dp[i][0] = dp[i-1][0];
-
-            if(dp[i-1][0] != n) dp[i][1] = 1 + dp[i-1][0];
-            if(dp[i-1][1] < n ) {
-                int idx2 = dp[i-1][1];
-                if(t[i] == s[idx2]) dp[i][1] = max(dp[i][1], 1 + dp[i-1][1]);
-                else dp[i][1] = max(dp[i][1], dp[i-1][0]);
-            }
-            ans = max(ans, dp[i][0]);
-            ans = max(ans, dp[i][1]);
+    int f(int i, int flag, vector<vector<int>>&dp, string &s, string &t) {
+        if(i == 0) {
+            if(flag) return 1;
+            else return s[0] == t[0];
         }
-        cout<<ans<<'\n';
-        return ans == n;
+        if(dp[i][flag] != -1) return dp[i][flag];
+
+        if(flag) {
+            int idx = f(i-1, 1, dp, s, t);
+            if(idx == s.size()) return dp[i][1] = idx;
+            if(s[idx] == t[i]) return dp[i][1] = idx + 1;
+            idx = max(idx, f(i-1, 0, dp, s, t) + 1);
+            return dp[i][1] = idx;
+        } else {
+            int idx = f(i-1, 0, dp, s, t);
+            if(s[idx] == t[i]) return dp[i][0] = idx + 1;
+            return dp[i][0] = idx;
+        }
+
+        return -1;
+    }
+
+    bool canMakeSubsequence(string s, string t) {
+        int n = t.size();
+        vector<vector<int>> dp(n, vector<int>(2, -1));
+        int idx1 = f(n-1, 1, dp, s, t);
+        // int idx2 = f(n-1, 0, dp, s, t);
+        return idx1 == s.size();
     }
 };
