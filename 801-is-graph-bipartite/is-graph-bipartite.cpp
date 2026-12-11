@@ -11,6 +11,23 @@ public:
         return true;
     }
 
+    bool bfs(int nn, vector<int>&color, vector<vector<int>>&adj) {
+        color[nn] = 1;
+        queue<int> q;
+        q.push(nn);
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            for(auto &v : adj[node]) {
+                if(color[v] == -1) {
+                    color[v] = 1 - color[node];
+                    q.push(v);
+                } else if(color[v] == color[node]) return false;
+            }
+        }
+        return true;
+    }
+
     bool isBipartite(vector<vector<int>>& adj) {
         int n = adj.size();
         vector<int> color(n, -1);
