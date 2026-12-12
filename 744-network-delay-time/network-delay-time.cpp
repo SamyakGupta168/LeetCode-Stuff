@@ -2,11 +2,13 @@ class Solution {
 public:
     void dijkstra(int src, vector<vector<pair<int,int>>>&adj, vector<int>&timeTaken, int n) {
         timeTaken[src] = 0;
-        priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+        // priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+        // pq.push({0, src});
+        queue<pair<int,int>> pq;
         pq.push({0, src});
         while(!pq.empty()) {
-            int dis = pq.top().first;
-            int node = pq.top().second;
+            int dis = pq.front().first;
+            int node = pq.front().second;
             pq.pop();
             for(auto it : adj[node]) {
                 int adjNode = it.first;
