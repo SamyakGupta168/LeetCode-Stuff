@@ -1,23 +1,26 @@
 class Solution {
 public:
-    int f(int i, int k, vector<int>&nums, vector<vector<int>>&dp) {
+    vector<vector<int>> dp;
+    bool isAchievable(vector<int>&nums, int k) {
         int n = nums.size();
-        if(k == 0) return 1;
-        if(i == n) return 0;
-        if(dp[i][k] != -1) return dp[i][k];
+        dp.assign(n, vector<int>(k+1, false));
+        if(nums[0] <= k) dp[0][nums[0]] = 1;
+        dp[0][0] = 1;
 
-        int notTake = f(i+1, k, nums, dp);
-        int take = 0;
-        if(k >= nums[i]) take = f(i+1, k-nums[i], nums, dp);
-        return dp[i][k] = (take | notTake);
+        for(int i=1;i<n;i++) {
+            for(int j=0;j<=k;j++) {
+                if(nums[i] <= j) dp[i][j] |= dp[i-1][j - nums[i]];
+                dp[i][j] |= dp[i-1][j];
+            }
+            dp[i][0] = 1;
+        }
+
+        return dp[n-1][k];
     }
 
     bool canPartition(vector<int>& nums) {
-        int n = nums.size();
         int sum = accumulate(nums.begin(), nums.end(), 0);
         if(sum&1) return false;
-        vector<vector<int>> dp(n, vector<int>(sum+1, -1));
-        int k = sum / 2;
-        return f(0, k, nums, dp);
+        return isAchievable(nums, sum/2);
     }
 };
