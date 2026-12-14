@@ -3,7 +3,6 @@ public:
     vector<vector<int>> dp;
     int minDistance(string s1, string s2) {
         int n = s1.size(), m = s2.size();
-        // dp.assign(n+1, vector<int>(m+1, 0));
         dp.assign(2, vector<int>(m+1, 0));
         for(int i=0;i<=n;i++) {
             for(int j=0;j<=m;j++) {
