@@ -1,23 +1,14 @@
 class Solution {
 public:
-    int maxProfit(vector<int>& prices, int fee) {
-        int n = prices.size();
-        vector<int> next(2, 0), curr(2, 0);
-        next[0] = next[1] = 0;
-
+    vector<vector<int>> dp;
+    int maxProfit(vector<int>& p, int fee) {
+        int n = p.size();
+        dp.assign(n+1, vector<int>(2, 0));
         for(int i=n-1;i>=0;i--) {
-            for(int buy=0;buy<=1;buy++) {
-                int profit = 0;
-                if(buy) {
-                    profit = max(-prices[i] + next[0], 0 + next[1]);
-                } else {
-                    profit = max(prices[i] - fee + next[1], 0 + next[0]);
-                }
-                curr[buy] = profit;
-            }
-            next = curr;
+            dp[i][1] = max(dp[i][1], max(-p[i] - fee + dp[i+1][0], dp[i+1][1]));
+            dp[i][0] = max(dp[i][0], max(p[i] + dp[i+1][1], dp[i+1][0]));
         }
 
-        return next[1];
+        return dp[0][1];
     }
 };
