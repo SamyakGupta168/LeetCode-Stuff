@@ -1,23 +1,25 @@
 class Solution {
 public:
-
+    vector<vector<int>> dp;
     bool isMatch(string s, string p) {
         int n = p.size(), m = s.size();
-        vector<int> prev(m+1, 0), curr(m+1, 0);
-
-        prev[0] = 1;
-        for(int j=1;j<=m;j++) prev[j] = 0;
-
-        for(int i=1;i<=n;i++) {
-            curr[0] = (p[i-1] == '*')&&prev[0];
-            for(int j=1;j<=m;j++) {
-                if((p[i-1] == s[j-1]) || (p[i-1] == '?')) curr[j] = prev[j-1];
-                else if(p[i-1] == '*') curr[j] = prev[j] | curr[j-1];
-                else curr[j] = 0;
+        dp.assign(n+1, vector<int>(m+1, 0));
+        for(int i=0;i<=n;i++) {
+            for(int j=0;j<=m;j++) {
+                if(i == 0 && j == 0) {
+                    dp[0][0] = 1;
+                    continue;
+                }
+                if(j == 0) {
+                    if(p[i-1] == '*') dp[i][j] = dp[i-1][j];
+                    continue;
+                }
+                if(i == 0) continue;
+                if(p[i-1] == s[j-1] || p[i-1] == '?') dp[i][j] = dp[i-1][j-1];
+                else if(p[i-1] == '*') dp[i][j] = dp[i-1][j] | dp[i][j-1];
             }
-            prev = curr;
         }
 
-        return prev[m];
+        return dp[n][m];
     }
 };
