@@ -22,10 +22,6 @@ public:
                     }
                 }
             }
-
-            // string temp = "";
-            // for(int i=l;i<=r;i++) temp += s[i];
-            // cout<<temp<<'\n';
             cnt += (r - l + 1);
             r++;
         }
