@@ -1,10 +1,8 @@
 class Solution {
 public:
-    vector<int> sum;
     vector<vector<int>> g;
     int maxScore(vector<int>& par, vector<int>& op, vector<int>& ss) {
         int n = par.size();
-        sum.assign(ss.begin(), ss.end());
         g.assign(n, vector<int>());
         for(int i=1;i<n;i++) {
             g[par[i]].push_back(i);
@@ -28,14 +26,14 @@ public:
             if(g[node].empty()) continue;
             int mn = INT_MAX, tot = 0;
             for(auto v : g[node]) {
-                mn = min(mn, sum[v]);
-                tot += sum[v];
+                mn = min(mn, ss[v]);
+                tot += ss[v];
             }
-            sum[node] += tot;
+            ss[node] += tot;
             if(op[node] == 0 && mn >= 0) continue;
-            sum[node] -= mn;   
+            ss[node] -= mn;   
         }
 
-        return sum[0];
+        return ss[0];
     }
 };
