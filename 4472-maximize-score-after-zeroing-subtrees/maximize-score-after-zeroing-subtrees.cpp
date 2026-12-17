@@ -1,6 +1,18 @@
 class Solution {
 public:
     vector<vector<int>> g;
+
+    void dfs(int node, vector<int>&ss, vector<int>&op) {
+        if(g[node].empty()) return;
+        int mn = INT_MAX;
+        for(auto v : g[node]) {
+            dfs(v, ss, op);
+            mn = min(mn, ss[v]);
+            ss[node] += ss[v];
+        }
+        if(op[node] == 1 || mn < 0) ss[node] -= mn;
+    }
+
     int maxScore(vector<int>& par, vector<int>& op, vector<int>& ss) {
         int n = par.size();
         g.assign(n, vector<int>());
@@ -8,32 +20,7 @@ public:
             g[par[i]].push_back(i);
         }
 
-        vector<int> order;
-        queue<int> q;
-        q.push(0);
-        while(!q.empty()) {
-            int node = q.front();
-            q.pop();
-            order.push_back(node);
-            for(auto &v : g[node]) {
-                q.push(v);
-            }
-        }
-
-        int m = order.size(), ans = 0;
-        for(int i=m-1;i>=0;i--) {
-            int node = order[i];
-            if(g[node].empty()) continue;
-            int mn = INT_MAX, tot = 0;
-            for(auto v : g[node]) {
-                mn = min(mn, ss[v]);
-                tot += ss[v];
-            }
-            ss[node] += tot;
-            if(op[node] == 0 && mn >= 0) continue;
-            ss[node] -= mn;   
-        }
-
+        dfs(0, ss, op);
         return ss[0];
     }
 };
