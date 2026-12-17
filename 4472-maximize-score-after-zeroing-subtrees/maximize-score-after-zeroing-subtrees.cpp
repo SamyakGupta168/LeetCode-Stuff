@@ -1,6 +1,6 @@
 class Solution {
 public:
-    vector<int> sum, vis;
+    vector<int> sum;
     vector<vector<int>> g;
     int maxScore(vector<int>& par, vector<int>& op, vector<int>& ss) {
         int n = par.size();
