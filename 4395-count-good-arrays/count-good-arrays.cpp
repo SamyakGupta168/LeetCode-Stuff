@@ -2,9 +2,10 @@ class Solution {
 public:
     using ll = long long;
     ll mod = 1e9 + 7;
+    int dp[2][102];
     int countGoodArrays(vector<int>& nums) {
         int n = nums.size();
-        vector<vector<ll>> dp(2, vector<ll>(102, 0));
+        memset(dp, 0, sizeof(dp));
         ll ans = 0;
         for(int i=0;i<n;i++) {
             for(int j=1;j<=100;j++) {
@@ -31,7 +32,7 @@ public:
                     ans %= mod;
                 }
             }
-            dp[0] = dp[1];
+            for(int j=1;j<=100;j++) dp[0][j] = dp[1][j];   
         }
 
         return ans;
