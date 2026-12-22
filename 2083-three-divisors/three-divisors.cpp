@@ -1,0 +1,14 @@
+class Solution {
+public:
+    bool isThree(int n) {
+        int cnt = 0;
+        for(int i=1;i<=n/i;i++) {
+            if(n%i == 0) {
+                cnt++;
+                if(i != n/i) cnt++;
+            }
+        }
+
+        return (cnt == 3);
+    }
+};
