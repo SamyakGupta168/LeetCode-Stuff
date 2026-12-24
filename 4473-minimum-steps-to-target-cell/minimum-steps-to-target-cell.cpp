@@ -5,18 +5,17 @@ public:
     int n;
     int m;
     vector<vector<int>> dd;
-    void dijkstra(int tr, int tc, vector<vector<int>>&grid) {
+    void bfs(int tr, int tc, vector<vector<int>>&grid) {
         dd.assign(n, vector<int>(m, INT_MAX));
-        queue<pair<int,pair<int,int>>> pq;
+        queue<pair<int,pair<int,int>>> q;
 
-        pq.push({1, {tr, tc}});
+        q.push({1, {tr, tc}});
         dd[tr][tc] = 1;
-        while(!pq.empty()) {
-            int dis = pq.front().first;
-            int r = pq.front().second.first;
-            int c = pq.front().second.second;
-            pq.pop();
-            if(dis != dd[r][c]) continue;
+        while(!q.empty()) {
+            int dis = q.front().first;
+            int r = q.front().second.first;
+            int c = q.front().second.second;
+            q.pop();
             int mask = grid[r][c];
             for(int i=0;i<4;i++) {
                 if(mask&(1<<i)) {
@@ -24,7 +23,7 @@ public:
                     if(nr < 0 || nc < 0 || nr >= n || nc >= m) continue;
                     if(dis + 1 < dd[nr][nc]) {
                         dd[nr][nc] = dis + 1;
-                        pq.push({dd[nr][nc], {nr, nc}});
+                        q.push({dd[nr][nc], {nr, nc}});
                     }
                 }
             }
@@ -35,7 +34,7 @@ public:
         n = grid.size(), m = grid[0].size();
         int tr = tar[0], tc = tar[1];
         
-        dijkstra(tr, tc, grid);
+        bfs(tr, tc, grid);
 
         int ans = INT_MAX;
         for(int i=0;i<n;i++) {
