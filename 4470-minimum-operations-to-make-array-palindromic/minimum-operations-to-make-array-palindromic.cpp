@@ -34,7 +34,7 @@ public:
     int minOperations(vector<int>& nums) {
         int n = nums.size();
         DSU ds(n);
-        map<int,int> pos;
+        unordered_map<int,int> pos;
         for(int i=0;i<n;i++) {
             if((n&1) && i == n/2) continue;
             ds.unite(i, n-i-1);
@@ -42,7 +42,7 @@ public:
             else pos[nums[i]] = i;
         }
 
-        map<int,set<int>> mp;
+        unordered_map<int,set<int>> mp;
         for(int i=0;i<n;i++) {
             mp[ds.parent(i)].insert(nums[i]);
         }
