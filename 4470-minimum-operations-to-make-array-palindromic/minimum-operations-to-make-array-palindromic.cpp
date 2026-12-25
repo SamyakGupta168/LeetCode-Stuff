@@ -42,7 +42,7 @@ public:
             else pos[nums[i]] = i;
         }
 
-        map<int,unordered_set<int>> mp;
+        map<int,set<int>> mp;
         for(int i=0;i<n;i++) {
             mp[ds.parent(i)].insert(nums[i]);
         }
