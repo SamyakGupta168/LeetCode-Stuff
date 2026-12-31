@@ -1,47 +1,47 @@
 class Solution {
 public:
-    void dijkstra(int src, vector<vector<pair<int,int>>>&adj, vector<int>&dist) {
-        dist[src] = 0;
+    vector<int> dd;
+    vector<vector<pair<int,int>>> g;
+
+    void dijkstra(int src, int n) {
+        dd.assign(n, INT_MAX);
+        dd[src] = 0;
         priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
         pq.push({0, src});
         while(!pq.empty()) {
-            int node = pq.top().second;
+            int u = pq.top().second;
             int dis = pq.top().first;
             pq.pop();
-
-            for(auto &it : adj[node]) {
-                int adjNode = it.first;
-                int edw = it.second;
-                if(dis + edw < dist[adjNode]) {
-                    dist[adjNode] = dis + edw;
-                    pq.push({dist[adjNode], adjNode});
+            if(dd[u] != dis) continue;
+            for(auto &p : g[u]) {
+                int v = p.first, wt = p.second;
+                if(dis + wt < dd[v]) {
+                    dd[v] = dis + wt;
+                    pq.push({dd[v], v});
                 }
             }
-        }
+        } 
     }
 
-    int findTheCity(int n, vector<vector<int>>& edges, int th) {
-        vector<vector<pair<int,int>>> adj(n);
-        for(auto &x : edges) {
-            int u = x[0], v = x[1], w = x[2];
-            adj[u].push_back({v, w});
-            adj[v].push_back({u, w});
+    int findTheCity(int n, vector<vector<int>>& edges, int th) {   
+        g.assign(n, vector<pair<int,int>>());
+        for(auto &e : edges) {
+            int u = e[0], v = e[1], wt = e[2];
+            g[u].push_back({v, wt});
+            g[v].push_back({u, wt});
         }
 
-        int minCnt = INT_MAX, city = -1;
+        int node = -1, minCnt = INT_MAX;
         for(int i=0;i<n;i++) {
-            vector<int> dist(n, INT_MAX);
-            dijkstra(i, adj, dist);
+            dijkstra(i, n);
             int cnt = 0;
-            for(auto x : dist) {
-                cnt += (x <= th);
-            }
-            if(cnt < minCnt) {
+            for(auto dis : dd) cnt += (dis <= th);
+            if(cnt <= minCnt) {
+                node = i; 
                 minCnt = cnt;
-                city = i;
-            } else if(cnt == minCnt) city = i;
+            }
         }
 
-        return city;
+        return node;
     }
 };
