@@ -1,0 +1,1 @@
+<h2>second-minimum-time-to-reach-destination Notes</h2><hr>[ Countdown 30m, actual time taken: 1hr 2m 3s ]
