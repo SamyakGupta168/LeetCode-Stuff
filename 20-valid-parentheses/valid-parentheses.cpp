@@ -1,14 +1,18 @@
 class Solution {
 public:
     bool isValid(string s) {
+        unordered_map<char,char> mp;
+        mp['('] = 1;
+        mp['['] = 1;
+        mp['{'] = 1;
+
         stack<char> st;
-        for(auto ch : s) {
-            if(ch == '(' || ch == '[' || ch == '{') {
-                st.push(ch);
-            } else {
-                if(!st.empty() && st.top() == '(' && ch == ')') st.pop();
-                else if(!st.empty() && st.top() == '[' && ch == ']') st.pop();
-                else if(!st.empty() && st.top() == '{' && ch == '}') st.pop();
+        for(auto c : s) {
+            if(mp.count(c)) st.push(c);
+            else {
+                if(c == ')' && !st.empty() && st.top() == '(') st.pop();
+                else if(c == '}' && !st.empty() && st.top() == '{') st.pop();
+                else if(c == ']' && !st.empty() && st.top() == '[') st.pop();
                 else return false;
             }
         }
